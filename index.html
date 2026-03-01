@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrones Boots | Botas Vaqueras Premium</title>
+
+    <meta name="description"
+        content="Botas vaqueras premium fabricadas en León, Guanajuato. Piel 100% original: Python, Cocodrilo, Avestruz, Venado y más. Envíos gratis en México.">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #111;
+            color: #fff;
+        }
+
+        /* HEADER */
+        header {
+            background: #000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #cc7a00;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #cc7a00;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(to right, rgba(0, 0, 0, .9), rgba(0, 0, 0, .6)),
+                url('https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/494602913_710263618429109_7328993246373680658_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHf1xZQICC9PRnOZpc6qpUo2-KhPRINdPTb4qE9Eg109MJErsqRATHr0-x45aDmUwgvlf4qku3De6w9Z8XDZXYq&_nc_ohc=aGSGPXa7CSIQ7kNvwFJymi-&_nc_oc=AdlqVTxGK0wUXdtBbdmi-w22YTUstBtUPMTK4ZHp3GNhGKnOQqarKUBh4oeGfSNI63mbZ1O6pnykfMA8Ucp6nd33&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=4K9Pq0LbXAPgI3O7aonmuw&_nc_ss=8&oh=00_AftiPkG5GZV2OVn-IU2bN2LQCC17DEl84RjY3dKfdBSWtw&oe=69A96DDA') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #cc7a00;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: #cc7a00;
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            opacity: .85;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 5%;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #cc7a00;
+            margin-bottom: 50px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* CARD */
+        .card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .5);
+        }
+
+        .card img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            color: #cc7a00;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .price {
+            margin: 10px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            padding: 40px 5%;
+            text-align: center;
+            color: #aaa;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: #fff;
+            padding: 15px 18px;
+            border-radius: 50%;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        /* ======================= */
+        /* RESPONSIVE */
+        /* ======================= */
+
+        /* Tablets */
+        @media (max-width:1024px) {
+
+            .hero {
+                min-height: 70vh;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .card img {
+                height: 380px;
+            }
+
+        }
+
+        /* Móviles medianos */
+        @media (max-width:768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 8px 10px;
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card img {
+                height: 300px;
+            }
+
+            .section h2 {
+                font-size: 28px;
+            }
+
+        }
+
+        /* Móviles pequeños */
+        @media (max-width:480px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 55vh;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .card img {
+                height: 250px;
+            }
+
+            .section {
+                padding: 60px 4%;
+            }
+
+            footer {
+                padding: 30px 4%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">PATRONES BOOTS</div>
+        <nav>
+            <a href="#python">Python</a>
+            <a href="#cocodrilo">Cocodrilo</a>
+            <a href="#avestruz">Avestruz</a>
+            <a href="#venado">Venado</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Botas Vaqueras Premium</h1>
+            <p>Fabricadas en León, Guanajuato con piel 100% original</p>
+            <a href="#python" class="btn">Ver Colección</a>
+        </div>
+    </section>
+
+    <section class="section" id="python">
+        <h2>Botas en Piel de Python</h2>
+        <div class="grid">
+            <div class="card">
+                <img
+                    src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/482235809_630667346388737_2924372670954365863_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEulTf6Jo6c6H6dO3bYutA_lgiNvs-sNbqWCI2-z6w1ut76EVQw0505shphlLmVRndiTdWxXdorrYEmF77ODzCd&_nc_ohc=qIZ4o4-spgYQ7kNvwHwVBqb&_nc_oc=AdkDL2nW1pHUWfO35z3Kz6HwqNX_1frYmzp6KgqyDoF3OY4Sl_g_K0i41pejfYbrZmr1hpbcxdYcp_rHIZT2CuDQ&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=PZiDrW6pKiTZ_Pw583-6cw&_nc_ss=8&oh=00_AfsJXfLO8RSvSx8IPA_dRwZ3Z30tX6TgFFbf9CbY1mcULA&oe=69A9784A">
+                <h3>Python Natural</h3>
+                <p>Forro y tubo en piel de res. Suela de cuero.</p>
+                <div class="price">$6,999 MXN</div>
+                <a class="btn" href="#">Comprar</a>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/481240808_628994299889375_8647278489399674895_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGOEtJsI4z1Ok_agFvxGGVIgfjMhO_29eaB-MyE7_b15ueFx3TOSOAwuKoiKBA_LtwgXrRzSkSGwqtX-2zgJ2dz&_nc_ohc=AkKx9WRqbpsQ7kNvwF89vk5&_nc_oc=AdnIgvRgtH5_FovHjOsTUpcbFTIuP8ey036_C9au2N8FH8LaDwpfQJhpV5WAQV_xovd7_J6yxQu7GG7_CBRR64cM&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=dIa410Fa5dvoHARN-LpmMA&_nc_ss=8&oh=00_AftE90IcFpejWJriS3OxHN13QBXcdfQ4mMu4KQQh7xqDlA&oe=69A9775F">
+                <h3>Python Negro</h3>
+                <p>Horma Bull-Dog. Tacón recto en cuero.</p>
+                <div class="price">$6,999 MXN</div>
+                <a class="btn" href="#">Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="cocodrilo">
+        <h2>Botas en Piel de Cocodrilo</h2>
+        <div class="grid">
+            <div class="card">
+                <img
+                    src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/616816510_896524366469699_5259299691749257387_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeH0RmQ7BChtbSHoi0ZSJqdarTBUFqc31dKtMFQWpzfV0lIb3ntxQfHEnVlY1vIbczdQOoGq1FqupYxs6YhEkuN1&_nc_ohc=3-XupZp2fV0Q7kNvwHayIt_&_nc_oc=AdnhVMU7l_tbKftsDBdZhO42KzFaZau6Q7lacJL4W8L75OL-vN3h6UyCHHldSrsAfWuj5J3cIOsC-1O4TWUST_iG&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=RKy4AQqUI2aFIYPnY8b8LA&_nc_ss=8&oh=00_AfulN4XW4PkoN6N7cTurYYEYDQTS0_mWB0i9oWTiQch6tw&oe=69A979FF">
+                <h3>Cocodrilo Panza Negro</h3>
+                <p>Piel cocodrilo panza. Acabado tabaco.</p>
+                <div class="price">$12,999 MXN</div>
+                <a class="btn" href="#">Comprar</a>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/484076087_636073519181453_7894511837937544302_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGEwHDF2O5DAFOd40HivPdM0GShnxUKrFrQZKGfFQqsWrtqSDa1B0WUFFwoidx7ufqehnMQel9XFFKX6fz2A44K&_nc_ohc=M9fJOWF3IjsQ7kNvwGTh2cf&_nc_oc=AdlIiBsVS5pz1ebhxIa0TGj7c9EjVi1a2YrddXMF7Fsc_FpkzQPLAMqYJ8OOcHifvMsi5dQ-oUKZQNI8SfeKJBMt&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=Btaohh3kELYsdNHMKSsizQ&_nc_ss=8&oh=00_Aftrxj5fM1QgRMd-k-LW7PHjmhr0a0kVIBPI5KUMFNWeHw&oe=69A974D2">
+                <h3>Cocodrilo Lomo Café</h3>
+                <p>Horma Bull-Dog. Suela de cuero.</p>
+                <div class="price">$12,999 MXN</div>
+                <a class="btn" href="#">Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="avestruz">
+        <h2>Botas en Piel de Avestruz</h2>
+        <div class="">
+            <div class="card">
+                <img
+                    src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/482031680_629861679802637_5657442404881297222_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFbBNliHCsqr1YvcYWMb4C5xYrzgrF201nFivOCsXbTWaXaxUhX5drhaf7dMaTvUlvoHnxzyQEonvhA1zhhdQT4&_nc_ohc=CPiFoMj9TksQ7kNvwFwQUTy&_nc_oc=Admx03rNtNA793kSR5Q3k5NVHHRKIwuecd-wWSYptd2Zxz-U4uZbsF1kfeXWSX3fAgQ6zMVhdWToMKiTH9zCMXaQ&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=AWeeTpw_xFWMO0sBzSHb_g&_nc_ss=8&oh=00_AfuHGrMbqJJH7AZijkBVkeLrjGXPQN6wB0GBxENv3xyxWw&oe=69A97012">
+                <h3>Avestruz Miel</h3>
+                <p>Horma Oval. Incluye medios números.</p>
+                <div class="price">$7,999 MXN</div>
+                <a class="btn" href="#">Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="venado">
+        <h2>Botas en Piel de Venado</h2>
+        <div class="">
+            <div class="card">
+                <img
+                    src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/481290741_628676889921116_415135547994573990_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHIiT0arUl72Yg_1VTAe0u689wOc9nevDDz3A5z2d68MP5n7xH2yY0vgwaQUdd_1es2GtBNcCPU98Nf0znKYzhh&_nc_ohc=CIOUXc-lTM0Q7kNvwEcPV8x&_nc_oc=AdmdVvACvSyuo0qQEepFaBQ7zNrRu5Na1NbVzVkBiBaXXeMg09WSkqLz5fNbxstVxZjIu48jzTxcp2_fnXams7DG&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=DzQpwVFautQjZRQGwD4dLg&_nc_ss=8&oh=00_Afv4X9hKVaw0ihz2shb6bLnmSxpSiC3ai6gDNAZTCmJjQQ&oe=69A94D3F">
+                <h3>Venado Chocolate</h3>
+                <p>Con cierre. Horma Bull-Dog.</p>
+                <div class="price">$5,999 MXN</div>
+                <a class="btn" href="#">Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contacto">
+        <h2>Contáctanos</h2>
+        <p style="text-align:center;">📍 León, Guanajuato, México</p>
+        <p style="text-align:center;">📦 Envíos gratis a toda la República Mexicana</p>
+        <p style="text-align:center;">📲 WhatsApp: 477-140-1918</p>
+    </section>
+
+    <footer>
+        © 2026 Patrones Boots | Todos los derechos reservados
+    </footer>
+
+    <a class="whatsapp" href="https://wa.me/524771401918">💬</a>
+
+</body>
+
+</html>
